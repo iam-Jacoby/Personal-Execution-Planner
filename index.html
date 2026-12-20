@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal v1.0</title>
+<style>
+/* STYLESHEET: visual theme, layout, responsive rules, and component states */
+
+/* ==========================================================
+   1. THEME COLOURS AND GLOBAL PAGE STYLES
+   ========================================================== */
+:root {
+    --bg:#0b0d10;
+    --card:#12151b;
+    --elev:#181e28;
+    --border:#283142;
+    --text:#f3f5f8;
+    --muted:#9aa5b5;
+    --green:#4ade80;
+    --blue:#60a5fa;
+    --red:#f87171
+}
+* {
+    box-sizing:border-box
+}
+body {
+    margin:0;
+    padding:20px;
+    background:var(--bg);
+    color:var(--text);
+    font:13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif
+}
+.app {
+    max-width:1450px;
+    margin:auto;
+    display:grid;
+    gap:16px
+}
+.card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:16px;
+    min-width:0
+}
+header,.toolbar,.section-head,.row {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap
+}
+h1 {
+    font-size:1.2rem;
+    margin:0
+}
+h2 {
+    font-size:.82rem;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:var(--muted);
+    margin:0 0 12px
+}
+button,input,select,textarea {
+    font:inherit;
+    color:var(--text);
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-radius:7px;
+    padding:8px 10px
+}
+button {
+    cursor:pointer;
+    background:var(--elev)
+}
+button:hover {
+    border-color:var(--blue)
+}
+button.primary {
+    color:var(--blue);
+    border-color:var(--blue)
+}
+button.good {
+    color:var(--green);
+    border-color:var(--green)
+}
+button.danger {
+    color:var(--red)
+}
+input:focus,textarea:focus,select:focus {
+    outline:1px solid var(--blue)
+}
+input::placeholder,textarea::placeholder {
+    color:#687386
+}
+/* 2. PROGRESS SUMMARY CARDS */
+.analytics {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px
+}
+.stat {
+    display:grid;
+    gap:8px
+}
+.muted {
+    color:var(--muted);
+    font-size:.8rem
+}
+.big {
+    font-size:1.35rem;
+    font-weight:700;
+    font-variant-numeric:tabular-nums
+}
+.track {
+    height:8px;
+    background:#080a0d;
+    border:1px solid var(--border);
+    border-radius:99px;
+    overflow:hidden
+}
+.fill {
+    height:100%;
+    width:0;
+    background:var(--green)
+}
+.bars {
+    height:55px;
+    display:flex;
+    gap:5px;
+    align-items:end
+}
+.bar {
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:3px;
+    height:100%;
+    justify-content:end
+}
+.bar i {
+    display:block;
+    width:100%;
+    min-height:2px;
+    background:var(--green);
+    border-radius:3px 3px 0 0
+}
+.bar small {
+    font-size:10px;
+    color:var(--muted)
+}
+/* 3. MAIN PAGE LAYOUT AND CALENDAR */
+.main {
+    display:grid;
+    grid-template-columns:1.6fr 1fr;
+    gap:16px;
+    align-items:start
+}
+.side {
+    display:grid;
+    gap:16px
+}
+.calendar-head,.calendar {
+    display:grid;
+    grid-template-columns:repeat(7,minmax(0,1fr));
+    gap:6px
+}
+.calendar-head {
+    margin:12px 0 6px
+}
+.calendar-head span {
+    text-align:center;
+    color:var(--muted);
+    font-size:.75rem
+}
+.day {
+    min-height:95px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    background:var(--bg);
+    padding:6px;
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    cursor:pointer;
+    overflow:hidden
+}
+.day:hover {
+    border-color:#53627a
+}
+.day.today {
+    border-color:var(--green)
+}
+.day.selected {
+    border-color:var(--blue);
+    background:#101b2b
+}
+.day.empty {
+    border-color:transparent;
+    background:transparent;
+    cursor:default
+}
+.daynum {
+    font-weight:700;
+    font-size:.8rem
+}
+.day small {
+    font-size:.67rem;
+    color:var(--muted);
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap
+}
+.day .count {
+    font-size:.65rem;
+    color:var(--green)
+}
+/* 4. FORMS, TASK LISTS, AND BUTTONS */
+.formrow {
+    display:flex;
+    gap:7px;
+    margin-bottom:10px
+}
+.formrow input {
+    flex:1;
+    min-width:0
+}
+.list {
+    display:grid;
+    gap:6px;
+    max-height:260px;
+    overflow:auto
+}
+.item {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:var(--bg);
+    border:1px solid var(--border);
+    padding:8px;
+    border-radius:7px
+}
+.item .txt {
+    flex:1;
+    min-width:0;
+    overflow-wrap:anywhere
+}
+.done {
+    text-decoration:line-through;
+    color:var(--muted)
+}
+.tiny {
+    padding:3px 7px;
+    font-size:.8rem
+}
+.empty {
+    padding:14px;
+    text-align:center;
+    color:var(--muted);
+    border:1px dashed var(--border);
+    border-radius:7px;
+    font-size:.85rem
+}
+/* 5. MONTHLY FOCUS AND POMODORO TIMER */
+.focus {
+    display:grid;
+    gap:7px
+}
+.focus input {
+    width:100%
+}
+.tabs {
+    display:flex;
+    gap:6px;
+    margin-bottom:12px
+}
+.tabs button.active {
+    border-color:var(--blue);
+    color:var(--blue)
+}
+.timer {
+    text-align:center;
+    padding:16px;
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-radius:8px;
+    margin-bottom:10px
+}
+.time {
+    font-size:2.4rem;
+    font-weight:700;
+    font-variant-numeric:tabular-nums
+}
+.timer-actions {
+    display:flex;
+    justify-content:center;
+    gap:8px
+}
+/* 6. HABIT TRACKING TABLE */
+.habit-wrap {
+    overflow:auto;
+    border:1px solid var(--border);
+    border-radius:8px
+}
+table {
+    border-collapse:collapse;
+    width:100%;
+    font-size:.78rem
+}
+th,td {
+    padding:6px 4px;
+    text-align:center;
+    border-right:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    white-space:nowrap
+}
+th {
+    color:var(--muted);
+    background:var(--elev)
+}
+th:first-child,td:first-child {
+    position:sticky;
+    left:0;
+    text-align:left;
+    background:var(--card);
+    z-index:1;
+    min-width:180px
+}
+td button {
+    width:23px;
+    height:23px;
+    padding:0
+}
+td button.checked {
+    background:var(--green);
+    color:#07110b;
+    border-color:var(--green)
+}
+/* 7. RADAR, WORKOUTS, AND REFLECTION LAYOUTS */
+.bottom {
+    display:grid;
+    grid-template-columns:1fr 1.35fr;
+    gap:16px
+}
+.radar-layout {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    flex-wrap:wrap
+}
+canvas {
+    max-width:100%
+}
+.sliders {
+    flex:1;
+    min-width:190px;
+    display:grid;
+    gap:8px
+}
+.slider label {
+    display:flex;
+    justify-content:space-between;
+    font-size:.8rem
+}
+.slider input {
+    width:100%;
+    padding:0
+}
+.workout-tabs {
+    display:flex;
+    gap:5px;
+    flex-wrap:wrap;
+    margin-bottom:10px
+}
+.workout-tabs button.active {
+    border-color:var(--green);
+    color:var(--green)
+}
+.workout-form {
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr auto;
+    gap:6px;
+    margin-bottom:10px
+}
+.workout-meta {
+    font-size:.75rem;
+    color:var(--blue);
+    overflow-wrap:anywhere
+}
+.reflections {
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:10px
+}
+.reflections label {
+    font-size:.75rem;
+    color:var(--muted)
+}
+.reflections textarea {
+    width:100%;
+    min-height:95px;
+    resize:vertical
+}
+@media(max-width:1100px) {
+    .analytics {
+        grid-template-columns:repeat(2,1fr)
+    }
+    .main,.bottom {
+        grid-template-columns:1fr
+    }
+}
+@media(max-width:650px) {
+    body {
+        padding:10px
+    }
+    .analytics {
+        grid-template-columns:1fr
+    }
+    .day {
+        min-height:65px;
+        padding:4px
+    }
+    .day small {
+        display:none
+    }
+    .workout-form {
+        grid-template-columns:1fr 1fr
+    }
+    .reflections {
+        grid-template-columns:1fr
+    }
+    .calendar-head,.calendar {
+        gap:3px
+    }
+    .card {
+        padding:12px
+    }
+}
+/* ==========================================================
+   HABIT TRACKER: CURRENT DATE HIGHLIGHT AND DRAG-AND-DROP
+   ========================================================== */
+.habit-wrap th.current-day,.habit-wrap td.current-day {
+    outline:2px solid var(--blue);
+    outline-offset:-2px;
+    background:rgba(96,165,250,.13)
+}
+.habit-wrap th.current-day {
+    color:var(--blue);
+    font-weight:800
+}
+.habit-wrap tr.dragging {
+    opacity:.45
+}
+.habit-wrap tr.drop-target {
+    outline:2px dashed var(--blue);
+    outline-offset:-2px
+}
+.drag-handle {
+    cursor:grab;
+    touch-action:none;
+    padding:3px 7px;
+    margin-right:6px;
+    color:var(--muted);
+    font-size:1.05rem;
+    border-style:dashed
+}
+.drag-handle:active {
+    cursor:grabbing
+}
+/* 8. SLEEP TRACKER, RADAR METRICS, AND WORKOUT DETAILS */
+.sleep-entry {
+    display:flex;
+    align-items:end;
+    gap:10px;
+    flex-wrap:wrap
+}
+.sleep-entry label {
+    display:grid;
+    gap:5px;
+    color:var(--muted);
+    font-size:.82rem
+}
+.sleep-entry input {
+    width:150px
+}
+.metric-list {
+    display:grid;
+    gap:10px;
+    min-width:190px
+}
+.metric-row {
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    padding:7px 9px;
+    background:var(--elev);
+    border-radius:7px;
+    font-size:.82rem
+}
+.focus-goal {
+    display:flex;
+    align-items:center;
+    gap:8px
+}
+.focus-goal input[type="text"] {
+    flex:1;
+    min-width:0
+}
+.focus-goal input[type="checkbox"] {
+    width:18px;
+    height:18px;
+    accent-color:var(--green)
+}
+.workout-instructions {
+    display:block;
+    color:var(--muted);
+    font-size:.78rem;
+    white-space:normal;
+    margin-top:4px;
+    line-height:1.45
+}
+
+/* ==========================================================
+   V0.3 REFINEMENTS: COMPACT, CONSISTENT, GREEN ACCENTS
+   ========================================================== */
+header {
+    background:var(--card); border:1px solid var(--border); border-radius:12px;
+    padding:12px 16px; box-shadow:0 2px 12px rgba(0,0,0,.12)
+}
+header h1 { font-size:1.12rem; letter-spacing:-.02em }
+header h1::first-letter { color:var(--green); text-shadow:0 0 8px rgba(74,222,128,.65),0 0 16px rgba(74,222,128,.35) }
+body { font-size:13px }
+h1 { font-size:1.12rem }
+h2 { font-size:.82rem; letter-spacing:.055em }
+button,input,select,textarea { padding:7px 9px; font-size:.88rem }
+.card { padding:14px }
+.analytics { gap:12px }
+.analytics .card { padding:13px; gap:6px }
+.analytics h2 { margin-bottom:4px }
+.analytics .big { font-size:1.25rem }
+.analytics .bars { height:48px }
+.calendar-toolbar button, .toolbar button { transition:all .18s ease }
+#monthSelect,#yearSelect { border-color:#344052; background:var(--elev); cursor:pointer; min-width:95px }
+#monthSelect:hover,#yearSelect:hover { border-color:var(--green); box-shadow:0 0 0 1px rgba(74,222,128,.10) }
+#todayCalBtn { color:var(--green); border-color:rgba(74,222,128,.55); background:rgba(74,222,128,.08) }
+#todayCalBtn:hover { background:rgba(74,222,128,.14) }
+#prevBtn,#nextBtn { color:var(--green); border-color:#344052 }
+.day.today { border:1px solid rgba(74,222,128,.48); box-shadow:inset 0 0 0 1px rgba(74,222,128,.06) }
+.day.selected { border:1px solid rgba(96,165,250,.65); background:#101b2b }
+.day.today.selected { border:1px solid rgba(96,165,250,.72) }
+.habit-dots { display:flex; gap:4px; margin-top:auto; align-items:center; min-height:7px }
+.habit-dots i { width:6px; height:6px; border-radius:50%; background:var(--green); display:block; box-shadow:0 0 4px rgba(74,222,128,.15) }
+.drag-handle { display:inline-flex; align-items:center; justify-content:center; width:24px; height:23px; padding:0; margin-right:6px; font-size:.9rem; line-height:1; border:1px solid transparent; background:transparent; vertical-align:middle; color:#8793a5 }
+.drag-handle:hover { color:var(--green); border-color:rgba(74,222,128,.35); background:rgba(74,222,128,.06) }
+th:first-child,td:first-child { min-width:180px }
+.habit-delete { margin-left:7px; vertical-align:middle }
+.habit-wrap th.current-day,.habit-wrap td.current-day { outline:1px solid rgba(74,222,128,.48); outline-offset:-1px; background:rgba(74,222,128,.035) }
+.habit-wrap th.current-day { color:var(--green); font-weight:700 }
+.habit-wrap tr.drop-target { outline:1px dashed rgba(74,222,128,.55); outline-offset:-2px }
+.tabs button.active { border-color:var(--green); color:var(--green); background:rgba(74,222,128,.07) }
+.focus-goal input[type=checkbox] { accent-color:var(--green) }
+@media(max-width:650px) { header { padding:10px } }
+
+
+/* V0.4 refinements */
+.progress-line {align-items:baseline;gap:12px;}
+.progress-line .big {margin:0;}
+.progress-line .muted {margin-left:auto;}
+.habit-name-cell {display:flex!important;align-items:center;gap:5px;min-width:190px!important;}
+.habit-name {flex:1;white-space:normal;text-align:left;}
+.habit-delete {flex:0 0 22px;width:22px;height:22px;margin:0!important;line-height:1;}
+.habit-wrap th.selected-day,.habit-wrap td.selected-day {outline:1px solid rgba(96,165,250,.72);outline-offset:-1px;background:rgba(96,165,250,.06);}
+.habit-wrap th.current-day,.habit-wrap td.current-day {outline:1px solid rgba(74,222,128,.35);outline-offset:-1px;background:rgba(74,222,128,.025);}
+.habit-wrap th.current-day.selected-day,.habit-wrap td.current-day.selected-day {outline:1px solid rgba(96,165,250,.72);}
+.focus {gap:8px}.focus-goal {padding:2px 0}.focus-goal input[type=text] {background:var(--bg);}
+.tabs button {background:var(--elev);color:var(--text);}.tabs button.active {border-color:var(--blue);color:var(--blue);background:rgba(96,165,250,.09)}
+.sleep-chart-wrap {margin-top:18px;border:1px solid var(--border);border-radius:8px;background:var(--bg);padding:12px 10px 8px;}
+.sleep-chart-head {font-size:.8rem;color:var(--muted);margin-bottom:10px;}
+.sleep-chart {height:110px;display:flex;gap:3px;align-items:flex-end;overflow-x:auto;}
+.sleep-bar-slot {min-width:16px;flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;}
+.sleep-bar-slot .sleep-bar {width:100%;min-height:2px;background:var(--green);border-radius:3px 3px 0 0;box-shadow:0 0 3px rgba(74,222,128,.12);}
+.sleep-bar-slot span {font-size:9px;color:var(--muted);}
+
+
+/* V0.5 refinements: alignment, consistency, line graph, and accessible controls */
+.progress-line {align-items:center;}
+.progress-line .muted {margin-left:0;}
+.monthly-progress-line {justify-content:flex-start;gap:12px;}
+.monthly-progress-line .progress-values {margin-left:auto;display:flex;align-items:baseline;gap:12px;}
+.year-heading {display:flex;align-items:center;gap:8px;min-height:24px;}
+.year-heading .muted {margin-left:auto;}
+.year-heading #yearAverage {color:var(--green);font-variant-numeric:tabular-nums;}
+.year-heading #yearLabel {min-width:38px;text-align:right;}
+#yearBars .bar small {font-size:9px;}
+.selected-label {color:var(--blue);margin-top:4px;font-weight:600;}
+.focus {gap:7px;}
+.focus-goal {display:flex;align-items:center;gap:9px;padding:7px 9px;background:var(--bg);border:1px solid var(--border);border-radius:7px;min-height:40px;}
+.focus-goal input[type=checkbox] {flex:0 0 18px;width:18px;height:18px;margin:0;accent-color:var(--green);cursor:pointer;}
+.focus-goal input[type=text] {flex:1;min-width:0;border:0;background:transparent;padding:4px 2px;outline:none;}
+.focus-goal input[type=text]:focus {outline:0;border-bottom:1px solid var(--blue);}
+.tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;}
+.tabs button {width:100%;min-width:0;}
+#sessions {color:var(--green)!important;font-weight:600;}
+.habit-name-cell {display:flex!important;align-items:center;gap:5px;}
+.habit-delete {flex:0 0 22px;width:22px;height:22px;padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:var(--red);font-size:15px;line-height:1;}
+.habit-delete:hover {color:#ff9a9a;background:transparent!important;border:0!important;}
+.habit-wrap table {table-layout:auto;}
+.habit-wrap th:first-child {min-width:190px;}
+.habit-wrap td:first-child {min-width:190px;}
+.list,.habit-wrap {scrollbar-width:thin;scrollbar-color:#344052 #0b0d10;}
+.list::-webkit-scrollbar,.habit-wrap::-webkit-scrollbar {width:9px;height:9px;}
+.list::-webkit-scrollbar-track,.habit-wrap::-webkit-scrollbar-track {background:#0b0d10;border-radius:8px;}
+.list::-webkit-scrollbar-thumb,.habit-wrap::-webkit-scrollbar-thumb {background:#344052;border:2px solid #0b0d10;border-radius:8px;}
+.list::-webkit-scrollbar-thumb:hover,.habit-wrap::-webkit-scrollbar-thumb:hover {background:#52627a;}
+.workout-instructions {white-space:pre-wrap;overflow-wrap:anywhere;}
+.sleep-layout {display:grid;grid-template-columns:minmax(260px, .8fr) minmax(0,2fr);gap:18px;align-items:center;}
+.sleep-controls {min-width:0;}
+.sleep-chart-wrap {margin:0;min-width:0;padding:12px;}
+.sleep-chart {height:145px;display:block;overflow:hidden;}
+.sleep-chart svg {display:block;width:100%;height:100%;overflow:visible;}
+.sleep-chart .axis-label {font-size:9px;fill:var(--muted);}
+.sleep-chart .sleep-line {fill:none;stroke:var(--green);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;}
+.sleep-chart .sleep-area {fill:rgba(74,222,128,.09);}
+.sleep-chart .sleep-point {fill:var(--green);stroke:var(--card);stroke-width:1.5;}
+@media(max-width:760px){.sleep-layout{grid-template-columns:1fr}.sleep-chart-wrap{margin-top:8px}.tabs{grid-template-columns:repeat(3,minmax(0,1fr));}}
+
+
+/* V0.6 refinements: progress labels, minimal controls, and reference layouts */
+.monthly-progress-line {justify-content:space-between;gap:8px;}
+.monthly-left {display:flex;align-items:baseline;gap:8px;}
+#monthPct {color:var(--green);}
+.year-heading {justify-content:flex-start;gap:8px;}
+.year-heading .muted {margin-left:0;}
+.year-heading #yearLabel {margin-left:auto;min-width:38px;text-align:right;}
+.week-label {font-size:10px;color:var(--muted);padding:1px 3px;border-radius:4px;}
+.week-label.week-current {color:var(--green);font-weight:700;text-decoration:none;background:transparent;outline:0;}
+.week-label.week-selected {color:var(--blue);font-weight:700;background:transparent;outline:0;text-decoration:none;}
+/* Keep task/workout delete controls as clean text-only x marks. */
+.item > button[data-task-delete],.item > button[data-workout-delete] {width:22px;height:22px;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:var(--red);font-size:15px;line-height:1;}
+.item > button[data-task-delete]:hover,.item > button[data-workout-delete]:hover {border:0!important;background:transparent!important;color:#ff9a9a;}
+/* Focus completion controls match the compact task toggle style. */
+.focus-goal input[type=checkbox] {appearance:none;-webkit-appearance:none;flex:0 0 22px;width:22px;height:22px;margin:0;border:1px solid var(--border);border-radius:7px;background:var(--elev);cursor:pointer;display:grid;place-items:center;}
+.focus-goal input[type=checkbox]:checked {background:rgba(74,222,128,.12);border-color:var(--green);}
+.focus-goal input[type=checkbox]:checked::after {content:'✓';color:var(--green);font-size:15px;font-weight:700;line-height:1;}
+.focus-goal {padding:7px 8px;}
+/* Return the radar to a clean, geometric five-sided chart. */
+.radar-layout canvas {filter:none;}
+.reflections {grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;}
+.reflections label {display:grid;gap:7px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);}
+.reflections textarea {min-height:115px;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px;font-weight:400;text-transform:none;letter-spacing:normal;}
+@media(max-width:900px){.reflections{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:650px){.reflections{grid-template-columns:1fr;}}
+
+
+
+/* V0.8: restore the compact v0.1 layout for Monthly Progress and focus cards */
+.monthly-progress-line { margin-top:10px; align-items:center; }
+.monthly-progress-line #monthPct { color:var(--green); font-size:1.15rem; }
+.monthly-progress-line #monthCount { margin-left:auto; text-align:right; }
+#monthName { margin-left:auto; font-size:.78rem; }
+#focusInputs { display:grid; gap:8px; margin-top:8px; }
+.focus-goal { display:grid; grid-template-columns:28px minmax(0,1fr) 25px; align-items:center; gap:8px; }
+.focus-number {
+    display:flex; align-items:center; justify-content:center;
+    width:26px; height:24px; border:1px solid rgba(96,165,250,.5);
+    border-radius:6px; background:rgba(96,165,250,.12);
+    color:var(--blue); font-size:.72rem; font-weight:700;
+}
+.focus-goal input[type="text"] { min-width:0; width:100%; }
+.focus-done {
+    width:24px; height:24px; min-width:24px; padding:0;
+    display:flex; align-items:center; justify-content:center;
+    border-radius:6px; font-size:.8rem; line-height:1;
+}
+.focus-done:not(.good) { color:var(--muted); background:var(--elev); border:1px solid var(--border); }
+.focus-done.good { color:#07110b; background:var(--green); border:1px solid var(--green); }
+
+
+/* v0.9 refinements: subtle breathing title glow and outlined progress cells */
+header h1 {display:flex;align-items:center;gap:6px;}
+header h1::first-letter {color:var(--green);}
+@keyframes starBreathing {0%,100%{text-shadow:0 0 4px rgba(74,222,128,.35),0 0 9px rgba(74,222,128,.18)}50%{text-shadow:0 0 8px rgba(74,222,128,.85),0 0 18px rgba(74,222,128,.5),0 0 26px rgba(74,222,128,.2)}}
+header h1 {text-shadow:none;}
+header h1 {position:relative;}
+header h1::before {content:"✦";font-size:1.2rem;color:var(--green);animation:starBreathing 2.6s ease-in-out infinite;margin-right:1px;}
+header h1 {font-size:0;}
+header h1::after {content:"Personal Execution Planner";font-size:1.2rem;color:var(--text);}
+#weeklyBars .bar-frame,#yearBars .bar-frame {height:22px;width:100%;border:1px solid rgba(74,222,128,.32);border-radius:4px;display:flex;align-items:flex-end;overflow:hidden;background:rgba(74,222,128,.025);}
+#weeklyBars .bar-frame i,#yearBars .bar-frame i {display:block;width:100%;min-height:0;border:0;border-radius:2px 2px 0 0;background:linear-gradient(to top,rgba(74,222,128,.85),rgba(74,222,128,.35));}
+.focus-goal .focus-done {width:23px;height:23px;padding:0;border-radius:7px;background:var(--elev);border:1px solid var(--border);color:var(--muted);}
+.focus-goal .focus-done.good {background:var(--green);border-color:var(--green);color:#07110b;}
+/* V1.0: focus completion uses the same outlined green tick as Daily Task Manager. */
+.focus-goal .focus-done.good {background:var(--elev)!important;border-color:var(--green)!important;color:var(--green)!important;box-shadow:none!important;}
+.task-form #taskInput {flex:1 1 auto;}
+.task-form #taskRepeat {flex:0 0 94px;min-width:86px;padding:7px 6px;font-size:.76rem;}
+@media(max-width:520px){.task-form{flex-wrap:wrap}.task-form #taskInput{flex:1 1 100%}.task-form #taskRepeat{flex:1}.task-form button{flex:0 0 auto;}}
+
+#focusMonth {white-space:nowrap;}
+#focusInputs .focus-goal {display:flex;align-items:center;gap:8px;}
+#focusInputs .focus-goal input {flex:1;min-width:0;}
+.title-star {color:var(--green);animation:starBreathing 2.6s ease-in-out infinite;}
+.workout-edit {font-size:11px;padding:3px 7px;margin-left:6px;}
+.workout-cycle-note {font-size:10px;margin:-5px 0 9px;}
+.workout-calendar-mark {font-size:10px;color:var(--blue);margin-top:1px;}
+#timesUpOverlay {position:fixed;inset:0;z-index:9999;background:rgba(3,6,10,.78);display:none;align-items:center;justify-content:center;padding:20px;}
+#timesUpOverlay.show {display:flex;}
+#timesUpDialog {width:min(420px,100%);background:var(--card);border:1px solid var(--green);border-radius:14px;padding:28px;text-align:center;box-shadow:0 0 35px rgba(74,222,128,.2);}
+#timesUpDialog h2 {font-size:1.4rem;color:var(--green);margin-bottom:18px;}
+#dismissAlarm {min-width:150px;background:var(--green);color:#07110b;border-color:var(--green);font-weight:800;}
+
+</style>
+</head>
+<body>
+<div class="app">
+ <!-- PAGE HEADER: planner title and backup controls -->
+ <header>
+  <h1><span class="title-star" aria-hidden="true">✦</span> Personal Execution Planner</h1>
+  <div class="toolbar">
+   <button id="exportBtn">
+    Export Backup
+   </button>
+   <button id="importBtn">
+    Import Backup
+   </button>
+   <input accept=".json,application/json" hidden="" id="backupFile" type="file"/>
+   <button class="danger" id="resetBtn">
+    Reset All
+   </button>
+  </div>
+ </header>
+ <!-- PROGRESS DASHBOARD: daily, weekly, monthly, and yearly summaries -->
+ <section class="analytics">
+  <div class="card stat">
+   <div class="row">
+    <h2>
+     Daily Progress
+    </h2>
+    <span class="muted" id="dailyDate">
+    </span>
+   </div>
+   <div class="row progress-line"><div class="big" id="dailyPct">0%</div><div class="muted" id="dailyCount">0/0 done</div></div>
+   <div class="track">
+    <div class="fill" id="dailyFill">
+    </div>
+   </div>
+  </div>
+  <div class="card stat">
+   <h2>
+    Weekly Progress
+   </h2>
+   <div class="bars" id="weeklyBars">
+   </div>
+  </div>
+  <div class="card stat">
+   <div class="row">
+    <h2>Monthly Progress</h2>
+    <span class="muted" id="monthName"></span>
+   </div>
+   <div class="row progress-line monthly-progress-line">
+    <b id="monthPct">0%</b>
+    <span class="muted" id="monthCount">0/0 done</span>
+   </div>
+   <div class="track">
+    <div class="fill" id="monthFill">
+    </div>
+   </div>
+  </div>
+  <div class="card stat">
+   <h2>
+    Yearly Spectrum
+   </h2>
+   <div class="year-heading"><span class="muted">Average of year</span><b id="yearAverage">0%</b><b id="yearLabel"></b></div>
+   <div class="bars" id="yearBars">
+   </div>
+  </div>
+ </section>
+ <!-- MAIN WORKSPACE: calendar, tasks, focus goals, and Pomodoro timer -->
+ <div class="main">
+  <section class="card">
+   <div class="section-head">
+    <h2 id="calendarTitle">
+     Calendar
+    </h2>
+    <div class="toolbar">
+     <button id="prevBtn">
+      &larr;
+     </button>
+     <select id="monthSelect">
+     </select>
+     <select id="yearSelect">
+     </select>
+     <button id="nextBtn">
+      &rarr;
+     </button>
+     <button id="todayCalBtn">
+      Today
+     </button>
+    </div>
+   </div>
+   <div class="muted selected-label" id="selectedLabel">
+   </div>
+   <div class="calendar-head">
+    <span>
+     Sun
+    </span>
+    <span>
+     Mon
+    </span>
+    <span>
+     Tue
+    </span>
+    <span>
+     Wed
+    </span>
+    <span>
+     Thu
+    </span>
+    <span>
+     Fri
+    </span>
+    <span>
+     Sat
+    </span>
+   </div>
+   <div class="calendar" id="calendar">
+   </div>
+  </section>
+  <div class="side">
+   <section class="card">
+    <div class="section-head">
+     <h2>
+      Daily Task Manager
+     </h2>
+     <span class="muted" id="taskDate">
+     </span>
+    </div>
+    <form class="formrow task-form" id="taskForm">
+     <input id="taskInput" maxlength="180" placeholder="Add a task..." required=""/>
+     <select id="taskRepeat" aria-label="Task repeat frequency" title="Repeat frequency">
+      <option value="once">Once</option>
+      <option value="weekly">Weekly</option>
+      <option value="monthly">Monthly</option>
+     </select>
+     <button class="primary">
+      Add
+     </button>
+    </form>
+    <div class="list" id="taskList">
+    </div>
+   </section>
+   <section class="card">
+    <h2>
+     Top 3 Monthly Focus
+    </h2>
+    <div class="muted" id="focusMonth">
+    </div>
+    <div class="focus" id="focusInputs">
+     <input placeholder="01 &middot; First priority"/>
+     <input placeholder="02 &middot; Second priority"/>
+     <input placeholder="03 &middot; Third priority"/>
+    </div>
+   </section>
+   <section class="card">
+    <div class="section-head">
+     <h2>
+      Pomodoro Focus Timer
+     </h2>
+     <span class="muted" id="sessions">
+      Sessions: 0
+     </span>
+    </div>
+    <div class="tabs">
+     <button data-mode="short">
+      Short (5m)
+     </button>
+     <button data-mode="long">
+      Long (15m)
+     </button>
+     <button class="active" data-mode="focus">
+      Focus (25m)
+     </button>
+    </div>
+    <div class="timer">
+     <div class="time" id="time">
+      25:00
+     </div>
+     <div class="muted" id="timerMessage">
+      Stay focused, one session at a time
+     </div>
+    </div>
+    <div class="timer-actions">
+     <button class="good" id="start">
+      Start
+     </button>
+     <button id="pause">
+      Pause
+     </button>
+     <button id="resetTimer">
+      Reset
+     </button>
+    </div>
+   </section>
+  </div>
+ </div>
+ <!-- HABIT TRACKER: monthly completion grid with reorderable habits -->
+ <section class="card">
+  <div class="section-head">
+   <h2>
+    Habit Tracking Spectrum
+   </h2>
+   <span class="muted" id="habitCount">
+    0 Habits
+   </span>
+  </div>
+  <form class="formrow" id="habitForm">
+   <input id="habitInput" maxlength="100" placeholder="Add a habit..." required=""/>
+   <button class="primary">
+    Add Habit
+   </button>
+  </form>
+  <div class="habit-wrap" id="habitTable">
+  </div>
+ </section>
+ <!-- ANALYTICS AND WORKOUTS: automatic radar chart and weekly workout plan -->
+ <div class="bottom">
+  <section class="card">
+   <div class="section-head">
+    <h2>
+     5-Axis Execution &amp; Balance Radar
+    </h2>
+    <span class="muted" id="radarMonth">
+    </span>
+   </div>
+   <div class="radar-layout">
+    <canvas height="280" id="radar" width="300">
+    </canvas>
+    <div class="sliders" id="sliders">
+    </div>
+   </div>
+  </section>
+  <section class="card">
+   <div class="section-head">
+    <h2>
+     Daily Workout Plan
+    </h2>
+    <div>
+     <button id="excelBtn">
+      Import Excel / CSV
+     </button>
+     <input accept=".xlsx,.xls,.csv" hidden="" id="excelFile" type="file"/>
+    </div>
+   </div>
+   <div class="workout-tabs" id="workoutTabs">
+   </div>
+   <div class="muted workout-cycle-note">Completion is tracked by calendar date. A new week starts unmarked; earlier weeks keep their history.</div>
+   <form class="workout-form" id="workoutForm">
+    <input id="exercise" placeholder="Exercise" required=""/>
+    <input id="sets" placeholder="Sets / reps"/>
+    <input id="notes" placeholder="Notes"/>
+    <button class="primary">
+     Add
+    </button>
+   </form>
+   <div class="list" id="workoutList">
+   </div>
+  </section>
+ </div>
+ <!-- SLEEP TRACKER: record sleep duration for each selected date -->
+ <section class="card">
+  <div class="section-head">
+   <h2>
+    Daily Sleep Tracker
+   </h2>
+   <span class="muted" id="sleepAverage">
+    Monthly average: 0.0 hours
+   </span>
+  </div>
+  <div class="sleep-layout">
+   <div class="sleep-controls">
+    <div class="sleep-entry">
+     <label for="sleepHours">Hours slept on <span id="sleepDateLabel">selected date</span><input id="sleepHours" max="24" min="0" placeholder="e.g. 7.5" step="0.25" type="number"/></label>
+     <button class="primary" id="saveSleep">Save Sleep</button>
+     <button id="clearSleep">Clear Entry</button>
+    </div>
+   </div>
+   <div class="sleep-chart-wrap"><div class="sleep-chart-head">Sleep by day</div><div id="sleepChart" class="sleep-chart" aria-label="Monthly sleep line graph"></div></div>
+  </div>
+  <p class="muted">
+   Enter your sleep duration for the selected calendar date. The radar uses your average sleep for the month (8 hours = full score).
+  </p>
+ </section>
+ <!-- WEEKLY REFLECTIONS: personal review and planning prompts -->
+ <section class="card">
+  <div class="section-head">
+   <h2>
+    Weekly Reflection &amp; Reset Log
+   </h2>
+   <span class="muted" id="reflectionMonth">
+   </span>
+  </div>
+  <div class="reflections" id="reflections">
+  </div>
+ </section>
+</div>
+
+<div id="timesUpOverlay" role="alertdialog" aria-modal="true" aria-labelledby="timesUpTitle"><div id="timesUpDialog"><h2 id="timesUpTitle">Timer Complete</h2><p class="muted">Your timer has finished.</p><button id="dismissAlarm" type="button">TIMES UP!</button></div></div>
+<!-- THIRD-PARTY LIBRARY: SheetJS reads .xlsx and .xls workbook files in the browser. -->
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<!-- APPLICATION LOGIC: planner state, rendering, calculations, interactions, and import/export. -->
+<script>
+(() =>  {
+    'use strict';
+    // ================================================================
+    // SECTION 1: CONSTANTS, LABELS, AND DOM SHORTCUTS
+    // ================================================================
+    const $=id=>document.getElementById(id), workoutDays=Array.from({length:7},(_,i)=>`Day ${i+1}`), months=['January','February','March','April','May','June','July','August','September','October','November','December'],shortMonths=months.map(x=>x.slice(0,3)),days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const axes=[['tasks','Average Daily Task Completed'],['habits','Average Habit Completed'],['workouts','Average Workout Completion'],['sleep','Average Sleep'],['focus','Average Monthly Focus Completion']];
+    const KEY='personal_planner_v3';
+    // SECTION 2: DATE, ID, AND TEXT-ESCAPING HELPERS
+    const today=()=> {
+        const d=new Date();
+        return  {
+            y:d.getFullYear(),m:d.getMonth(),d:d.getDate()
+        }
+    };
+    const dateKey=(y,m,d)=>`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const monthKey=(y,m)=>`${y}-${String(m+1).padStart(2,'0')}`;
+    const parseDate=s=> {
+        const [y,m,d]=s.split('-').map(Number);
+        return  {
+            y,m:m-1,d
+        }
+    };
+    const dim=(y,m)=>new Date(y,m+1,0).getDate(), uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+    const esc=s=>String(s??'').replace(/[&<>"']/g,c=>( {
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }
+    [c]));
+    // SECTION 3: DEFAULT DATA, LOCAL STORAGE, AND SAVE/LOAD FUNCTIONS
+    function fresh() {
+        const t=today();
+        return  {
+            viewYear:t.y,viewMonth:t.m,selectedDate:dateKey(t.y,t.m,t.d),tasks: {
+            },recurringTasks:[],habits:[],monthlyFocus: {
+            },focusDone: {
+            },sleep: {
+            },reflections: {
+            },radarScores: {
+            },workouts: {
+            },workoutActiveDay:'Day 1',pomodoroSessions:0
+        }
+    }
+    function load() {
+        try {
+            const s=JSON.parse(localStorage.getItem(KEY)||'null');
+            if(!s||typeof s!=='object')return fresh();
+            const f=fresh();
+            const workouts=s.workouts&&typeof s.workouts==='object'?s.workouts:{};
+            const legacyDayMap={Monday:'Day 1',Wednesday:'Day 2',Friday:'Day 3',Sunday:'Day 4',Tuesday:'Day 5',Thursday:'Day 6',Saturday:'Day 7'};
+            const migratedWorkouts={};
+            Object.entries(workouts).forEach(([key,items])=>{
+                const target=legacyDayMap[key]||key;
+                if(/^Day [1-7]$/.test(target)) migratedWorkouts[target]=[...(migratedWorkouts[target]||[]),...(Array.isArray(items)?items:[])];
+            });
+            const active=legacyDayMap[s.workoutActiveDay]||s.workoutActiveDay;
+            return  {
+                ...f,...s,tasks:s.tasks&&typeof s.tasks==='object'?s.tasks: {
+                },recurringTasks:Array.isArray(s.recurringTasks)?s.recurringTasks:[],habits:Array.isArray(s.habits)?s.habits:[],monthlyFocus:s.monthlyFocus|| {
+                },focusDone:s.focusDone|| {
+                },sleep:s.sleep|| {
+                },reflections:s.reflections|| {
+                },radarScores:s.radarScores|| {
+                },workouts:migratedWorkouts,
+                workoutActiveDay:workoutDays.includes(active)?active:'Day 1'
+            }
+        }
+        catch {
+            return fresh()
+        }
+    }
+    let state=load();
+    { const p=parseDate(state.selectedDate); state.workoutActiveDay='Day '+(((new Date(p.y,p.m,p.d).getDay()+6)%7)+1); }
+    function save() {
+        try {
+            localStorage.setItem(KEY,JSON.stringify(state))
+        }
+        catch(e) {
+            console.error(e)
+        }
+    }
+    function selected() {
+        return parseDate(state.selectedDate)
+    }
+    function mkey() {
+        return monthKey(state.viewYear,state.viewMonth)
+    }
+    // SECTION 4: TASK AND HABIT PROGRESS CALCULATIONS
+    // Return one-time tasks plus recurring tasks that fall on this calendar date.
+    function tasksForDate(key) {
+        const p=parseDate(key),weekday=new Date(p.y,p.m,p.d).getDay();
+        const recurring=(state.recurringTasks||[]).filter(rule=>{
+            if(rule.frequency==='weekly')return Number(rule.weekday)===weekday;
+            if(rule.frequency==='monthly')return Number(rule.monthday)===p.d;
+            return false;
+        }).map(rule=>({id:rule.id,text:rule.text,done:!!(rule.doneDates&&rule.doneDates[key]),recurring:true,frequency:rule.frequency}));
+        return [...(state.tasks[key]||[]),...recurring];
+    }
+    function stats(key) {
+        const ts=tasksForDate(key),dh=state.habits.filter(h=>h.checks&&h.checks[key]).length,total=ts.length+state.habits.length,done=ts.filter(t=>t.done).length+dh;
+        return  {
+            total,done,pct:total?Math.round(done/total*100):0
+        }
+    }
+    function monthStats(y,m) {
+        let total=0,done=0;
+        for(let d=1;
+        d<=dim(y,m);
+        d++) {
+            const s=stats(dateKey(y,m,d));
+            total+=s.total;
+            done+=s.done
+        }
+        return  {
+            total,done,pct:total?Math.round(done/total*100):0
+        }
+    }
+    function monthLabel() {
+        return `${shortMonths[state.viewMonth]} ${state.viewYear}`
+    }
+    function initSelects() {
+        $('monthSelect').innerHTML=months.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
+        const min=Math.min(2025,state.viewYear),max=Math.max(2036,state.viewYear+5);
+        $('yearSelect').innerHTML=Array.from( {
+            length:max-min+1
+        },(_,i)=>min+i).map(y=>`<option>${y}</option>`).join('')
+    }
+    // SECTION 5: RENDER THE DASHBOARD, CALENDAR, TASKS, AND MONTHLY FOCUS
+    function renderAnalytics() {
+        const s=stats(state.selectedDate);
+        $('dailyDate').textContent=state.selectedDate;
+        $('dailyPct').textContent=s.pct+'%';
+        $('dailyCount').textContent=`${s.done}/${s.total} done`;
+        $('dailyFill').style.width=s.pct+'%';
+        const p=selected(),selectedWeek=Math.min(4,Math.floor((p.d-1)/7));
+        const now=today(),currentWeek=(now.y===state.viewYear&&now.m===state.viewMonth)?Math.min(4,Math.floor((now.d-1)/7)):-1;
+        $('weeklyBars').innerHTML=Array.from( {
+            length:5
+        },(_,i)=> {
+            const a=i*7+1,b=Math.min((i+1)*7,dim(state.viewYear,state.viewMonth));
+            let t=0,d=0;
+            for(let n=a;
+            n<=b;
+            n++) {
+                const z=stats(dateKey(state.viewYear,state.viewMonth,n));
+                t+=z.total;
+                d+=z.done
+            }
+            const pct=t?Math.round(d/t*100):0;
+            return `<div class="bar"><div class="bar-frame"><i style="height:${pct}%"></i></div><small class="week-label ${i===currentWeek?'week-current':''} ${i===selectedWeek?'week-selected':''}" title="${i===currentWeek?'Current week · ':''}${i===selectedWeek?'Selected week':''}">W${i+1}</small></div>`
+        }).join('');
+        const ms=monthStats(state.viewYear,state.viewMonth);
+        $('monthName').textContent=monthLabel();
+        $('monthPct').textContent=ms.pct+'%';
+        $('monthCount').textContent=`${ms.done}/${ms.total} done`;
+        $('monthFill').style.width=ms.pct+'%';
+        $('yearLabel').textContent=state.viewYear;
+        const yearStats=months.map((_,m)=>monthStats(state.viewYear,m));
+        const yearTotal=yearStats.reduce((sum,x)=>sum+x.total,0),yearDone=yearStats.reduce((sum,x)=>sum+x.done,0);
+        $('yearAverage').textContent=(yearTotal?Math.round(yearDone/yearTotal*100):0)+'%';
+        $('yearBars').innerHTML=yearStats.map((z,m)=> {
+            return `<div class="bar" title="${months[m]}: ${z.done}/${z.total} done (${z.pct}%)"><div class="bar-frame"><i style="height:${z.pct}%"></i></div><small>${shortMonths[m]}</small></div>`
+        }).join('')
+    }
+    function renderCalendar() {
+        const y=state.viewYear,m=state.viewMonth,t=today(),first=new Date(y,m,1).getDay(),todayKey=dateKey(t.y,t.m,t.d);
+        $('calendarTitle').textContent=`${months[m]} ${y}`;
+        $('selectedLabel').textContent='Selected: '+new Date(y,m,selected().d).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+        $('calendar').innerHTML=Array.from({length:first},()=>'<div class="day empty"></div>').join('')+Array.from({length:dim(y,m)},(_,i)=>{
+            const d=i+1,k=dateKey(y,m,d),ts=tasksForDate(k),done=ts.filter(x=>x.done).length;
+            const dots=state.habits.filter(h=>h.checks&&h.checks[k]).length;
+            const workoutDone=Object.values(state.workouts||{}).flat().filter(w=>w.doneDates&&w.doneDates[k]).length;
+            const taskPreview=ts.slice(0,2).map(x=>`<small title="${esc(x.text)}">${esc(x.text)}</small>`).join('');
+            return `<div class="day ${k===todayKey?'today':''} ${k===state.selectedDate?'selected':''}" data-date="${k}"><span class="daynum">${d}</span>${ts.length?`<span class="count">${done}/${ts.length} tasks</span>`:''}${taskPreview}${dots?`<span class="habit-dots" aria-label="${dots} habits completed">${'<i></i>'.repeat(dots)}</span>`:''}${workoutDone?`<span class="workout-calendar-mark">▰ ${workoutDone} workout${workoutDone===1?'':'s'} done</span>`:''}</div>`
+        }).join('');
+    }
+    function renderTasks() {
+        const p=selected();
+        $('taskDate').textContent=`${shortMonths[p.m]} ${p.d}`;
+        const list=tasksForDate(state.selectedDate);
+        $('taskList').innerHTML=list.length?list.map(t=>`<div class="item"><button class="tiny ${t.done?'good':''}" ${t.recurring?`data-recurring-toggle="${t.id}"`:`data-task-toggle="${t.id}"`}>${t.done?'✓':'○'}</button><span class="txt ${t.done?'done':''}">${esc(t.text)}${t.recurring?` <small class="muted">↻ ${t.frequency==='weekly'?'Weekly':'Monthly'}</small>`:''}</span><button class="tiny danger" ${t.recurring?`data-recurring-delete="${t.id}" title="Delete recurring task"`:`data-task-delete="${t.id}"`}>×</button></div>`).join(''):'<div class="empty">No tasks for this date yet.</div>'
+    }
+    function renderFocus() {
+        $('focusMonth').textContent=monthLabel();
+        const a=state.monthlyFocus[mkey()]||['','',''],done=state.focusDone[mkey()]||[false,false,false];
+        $('focusInputs').innerHTML=a.map((v,i)=>`<div class="focus-goal"><span class="focus-number">0${i+1}</span><input type="text" data-focus-input="${i}" value="${esc(v)}" placeholder="${['Primary monthly objective','Secondary monthly objective','Tertiary monthly objective'][i]}"><button type="button" class="tiny focus-done ${done[i]?'good':''}" data-focus-done="${i}" aria-label="Mark focus ${i+1} ${done[i]?'incomplete':'complete'}">${done[i]?'✓':'○'}</button></div>`).join('');
+    }
+    // SECTION 6: BUILD THE HABIT TRACKER AND MARK TODAY'S COLUMN
+    function renderHabits() {
+        const n=state.habits.length;
+        $('habitCount').textContent=`${n} ${n===1?'Habit':'Habits'}`;
+        if(!n) { $('habitTable').innerHTML='<div class="empty">No habits yet. Add one above.</div>'; return; }
+        const y=state.viewYear,m=state.viewMonth,daysIn=dim(y,m),t=today(),todayKey=dateKey(t.y,t.m,t.d),selectedKey=state.selectedDate;
+        let h='<table><thead><tr><th>Habit</th>'+Array.from({length:daysIn},(_,i)=>{const k=dateKey(y,m,i+1);return `<th class="${k===todayKey?'current-day':''} ${k===selectedKey?'selected-day':''}">${i+1}</th>`}).join('')+'<th>Done / %</th></tr></thead><tbody>';
+        for(const habit of state.habits) {
+            let count=0;
+            h+=`<tr data-habit-row="${habit.id}"><td class="habit-name-cell"><button class="drag-handle" draggable="true" data-habit-drag="${habit.id}" title="Drag to rearrange" aria-label="Drag to rearrange ${esc(habit.name)}">⠿</button><span class="habit-name">${esc(habit.name)}</span><button class="tiny danger habit-delete" data-habit-delete="${habit.id}" title="Delete habit">×</button></td>`;
+            for(let d=1;d<=daysIn;d++) {
+                const k=dateKey(y,m,d),on=!!(habit.checks&&habit.checks[k]); if(on)count++;
+                h+=`<td class="${k===todayKey?'current-day':''} ${k===selectedKey?'selected-day':''}"><button class="${on?'checked':''}" data-habit="${habit.id}" data-date="${k}" aria-label="Toggle ${esc(habit.name)} on day ${d}">${on?'✓':''}</button></td>`;
+            }
+            h+=`<td>${count}/${daysIn} · ${Math.round(count/daysIn*100)}%</td></tr>`;
+        }
+        h+='</tbody></table>';$('habitTable').innerHTML=h;
+    }
+    // SECTION 7: CALCULATE THE FIVE AUTOMATIC RADAR METRICS
+    function monthMetricData() {
+        const y=state.viewYear,m=state.viewMonth,t=today(),daysIn=dim(y,m);
+        const cutoff=(y===t.y&&m===t.m)?t.d:(new Date(y,m,1)>new Date(t.y,t.m,t.d)?0:daysIn);
+        let taskDays=0,taskPct=0,habitDone=0,habitPossible=0,sleepTotal=0,sleepCount=0,focusTotal=0,focusDone=0;
+        for(let d=1;
+        d<=cutoff;
+        d++) {
+            const k=dateKey(y,m,d),ts=tasksForDate(k);
+            if(ts.length) {
+                taskDays++;
+                taskPct+=ts.filter(x=>x.done).length/ts.length*100
+            }
+            for(const habit of state.habits) {
+                habitPossible++;
+                if(habit.checks&&habit.checks[k])habitDone++
+            }
+            const sh=Number(state.sleep[k]);
+            if(Number.isFinite(sh)&&state.sleep[k]!==''&&state.sleep[k]!==null) {
+                sleepTotal+=sh;
+                sleepCount++
+            }
+        }
+        const goals=state.monthlyFocus[mkey()]||[],done=state.focusDone[mkey()]||[];
+        const activeGoals=goals.filter(x=>String(x||'').trim());
+        focusTotal+=activeGoals.length;
+        focusDone+=activeGoals.filter((_,i)=>!!done[i]).length;
+        const taskAvg=taskDays?taskPct/taskDays:0,habitAvg=habitPossible?habitDone/habitPossible*100:0;
+        // V1.0: score the actual exercise completion history for each planned
+        // weekly workout slot. A completion is credited on the date it was marked,
+        // even if the user opened a different Day tab or selected a different weekday.
+        let workoutPossible=0,workoutDone=0;
+        for(const [slot,arr] of Object.entries(state.workouts||{})) {
+            if(!Array.isArray(arr)||!arr.length)continue;
+            const match=String(slot).match(/^Day\s*(\d+)$/i);
+            if(!match)continue;
+            const slotNumber=Number(match[1]);
+            // Day 1 is Monday, Day 2 Tuesday ... Day 7 Sunday.
+            const weekdayIndex=slotNumber%7;
+            let occurrences=0;
+            for(let d=1;d<=cutoff;d++) if(new Date(y,m,d).getDay()===weekdayIndex) occurrences++;
+            workoutPossible+=occurrences*arr.length;
+            for(const exercise of arr) {
+                for(const [completedDate,isDone] of Object.entries(exercise.doneDates||{})) {
+                    const parts=parseDate(completedDate);
+                    if(isDone&&parts.y===y&&parts.m===m&&parts.d<=cutoff)workoutDone++;
+                }
+            }
+        }
+        const workoutAvg=workoutPossible?Math.min(100,workoutDone/workoutPossible*100):0;
+        const sleepAvg=sleepCount?sleepTotal/sleepCount:0,focusAvg=focusTotal?focusDone/focusTotal*100:0;
+        return  {
+            tasks:taskAvg,habits:habitAvg,workouts:workoutAvg,sleep:sleepAvg,focus:focusAvg,sleepAvg,sleepCount
+        };
+    }
+    function radarScores() {
+        const m=monthMetricData();
+        return  {
+            tasks:m.tasks/10,habits:m.habits/10,workouts:m.workouts/10,sleep:Math.min(10,m.sleepAvg/8*10),focus:m.focus/10
+        };
+    }
+    // SECTION 8: DRAW THE FIVE-AXIS RADAR CHART
+    function drawRadar() {
+        const c=$('radar'),ctx=c.getContext('2d'),cx=150,cy=137,r=83,s=radarScores(),n=5;
+        ctx.clearRect(0,0,c.width,c.height);
+        for(let lv=2;
+        lv<=10;
+        lv+=2) {
+            ctx.beginPath();
+            for(let i=0;
+            i<n;
+            i++) {
+                const a=i*2*Math.PI/n-Math.PI/2,x=cx+r*lv/10*Math.cos(a),y=cy+r*lv/10*Math.sin(a);
+                i?ctx.lineTo(x,y):ctx.moveTo(x,y)
+            }
+            ctx.closePath();
+            ctx.strokeStyle='#344052';
+            ctx.stroke()
+        }
+        for(let i=0;
+        i<n;
+        i++) {
+            const a=i*2*Math.PI/n-Math.PI/2;
+            ctx.beginPath();
+            ctx.moveTo(cx,cy);
+            ctx.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a));
+            ctx.strokeStyle='#344052';
+            ctx.stroke()
+        }
+        const radarPoints=axes.map(([k],i)=>{const a=i*2*Math.PI/n-Math.PI/2,rr=r*Math.max(0,Math.min(10,Number(s[k])||0))/10;return {x:cx+rr*Math.cos(a),y:cy+rr*Math.sin(a)};});
+        ctx.beginPath();
+        radarPoints.forEach((pt,i)=>i?ctx.lineTo(pt.x,pt.y):ctx.moveTo(pt.x,pt.y));
+        ctx.closePath();
+        ctx.fillStyle='rgba(74,222,128,.20)';
+        ctx.fill();
+        ctx.strokeStyle='#4ade80';
+        ctx.lineWidth=2.4;
+        ctx.lineJoin='round';
+        ctx.stroke();
+    }
+    function renderRadar() {
+        $('radarMonth').textContent=monthLabel();
+        const m=monthMetricData();
+        $('sliders').innerHTML=`<div class="metric-list">
+ <div class="metric-row"><span>Average Daily Task Completed</span><b>${Math.round(m.tasks)}%</b></div>
+ <div class="metric-row"><span>Average Habit Completed</span><b>${Math.round(m.habits)}%</b></div>
+ <div class="metric-row"><span>Average Workout Completion</span><b>${Math.round(m.workouts)}%</b></div>
+ <div class="metric-row"><span>Average Sleep</span><b>${m.sleepAvg.toFixed(1)} hrs</b></div>
+ <div class="metric-row"><span>Average Monthly Focus Completion</span><b>${Math.round(m.focus)}%</b></div>
+ </div>`;
+        drawRadar();
+    }
+    // SECTION 9: DISPLAY THE SELECTED DATE'S SLEEP ENTRY
+    function renderSleep() {
+        const k=state.selectedDate,v=state.sleep[k];
+        $('sleepDateLabel').textContent=k;
+        $('sleepHours').value=(v===undefined||v===null)?'':v;
+        const m=monthMetricData();
+        $('sleepAverage').textContent=`Monthly average: ${m.sleepAvg.toFixed(1)} hours`;
+        const y=state.viewYear,mo=state.viewMonth,daysIn=dim(y,mo);
+        const width=620,height=132,left=20,right=12,top=12,bottom=22,plotW=width-left-right,plotH=height-top-bottom;
+        const points=Array.from({length:daysIn},(_,i)=>{const day=i+1,key=dateKey(y,mo,day),raw=state.sleep[key],has=raw!==undefined&&raw!==null&&raw!=='';return {day,value:has?Math.max(0,Math.min(24,Number(raw)||0)):null};});
+        const x=day=>left+(day-1)*(plotW/Math.max(1,daysIn-1)),yPos=value=>top+plotH-(value/10)*plotH;
+        const valid=points.filter(p=>p.value!==null);
+        let line='';
+        valid.forEach((p,i)=>{line+=(i?' L ':'M ')+x(p.day).toFixed(1)+' '+yPos(p.value).toFixed(1);});
+        const area=valid.length>1?`${line} L ${x(valid[valid.length-1].day).toFixed(1)} ${(top+plotH).toFixed(1)} L ${x(valid[0].day).toFixed(1)} ${(top+plotH).toFixed(1)} Z`:'';
+        const ticks=[0,5,10].map(v=>`<line x1="${left}" y1="${yPos(v)}" x2="${width-right}" y2="${yPos(v)}" stroke="#283142" stroke-dasharray="3 4"/><text class="axis-label" x="2" y="${yPos(v)+3}">${v}h</text>`).join('');
+        const dots=valid.map(p=>`<circle class="sleep-point" cx="${x(p.day)}" cy="${yPos(p.value)}" r="3.2"><title>Day ${p.day}: ${p.value} hours</title></circle>`).join('');
+        const labels=points.filter(p=>p.day===1||p.day%5===0||p.day===daysIn).map(p=>`<text class="axis-label" text-anchor="middle" x="${x(p.day)}" y="${height-4}">${p.day}</text>`).join('');
+        $('sleepChart').innerHTML=`<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Sleep hours by day of month">${ticks}${area?`<path class="sleep-area" d="${area}"/>`:''}${line?`<path class="sleep-line" d="${line}"/>`:''}${dots}${labels}</svg>`;
+    }
+    // SECTION 10: DISPLAY WORKOUTS FOR THE SELECTED WEEKDAY
+    function renderWorkouts() {
+        const day=state.workoutActiveDay||'Day 1';
+        $('workoutTabs').innerHTML=workoutDays.map(d=>`<button class="${d===day?'active':''}" data-workout-day="${d}">${d.toUpperCase()}</button>`).join('');
+        const a=state.workouts[day]||[],k=state.selectedDate;
+        $('workoutList').innerHTML=a.length?a.map(w=> {
+            const done=!!(w.doneDates&&w.doneDates[k]);
+            return `<div class="item"><button class="tiny ${done?'good':''}" data-workout-toggle="${w.id}">${done?'✓':'○'}</button><span class="txt ${done?'done':''}">${esc(w.exercise)} <span class="workout-meta">${esc(w.equipment||'')} ${esc(w.sets||'')}${w.weight?` · ${esc(w.weight)}`:''}</span>${w.notes?`<span class="workout-instructions">${esc(w.notes)}</span>`:''}</span><button type="button" class="workout-edit" data-workout-edit="${w.id}">Edit</button><button class="tiny danger" data-workout-delete="${w.id}">×</button></div>`
+        }).join(''):'<div class="empty">No exercises scheduled for this day.</div>';
+    }
+    // SECTION 11: WEEKLY REFLECTIONS AND MAIN RENDER FUNCTION
+    const prompts=['Week 1','Week 2','Week 3','Week 4','Week 5'];
+    function renderReflections() {
+        $('reflectionMonth').textContent=monthLabel();
+        const a=state.reflections[mkey()]||['','','','',''];
+        $('reflections').innerHTML=prompts.map((p,i)=>`<label>${p}<textarea data-reflection="${i}" placeholder="Wins, bottlenecks, and reset notes...">${esc(a[i]||'')}</textarea></label>`).join('')
+    }
+    function render() {
+        const p=selected();
+        if(p.y!==state.viewYear||p.m!==state.viewMonth)state.selectedDate=dateKey(state.viewYear,state.viewMonth,Math.min(p.d,dim(state.viewYear,state.viewMonth)));
+        $('monthSelect').value=state.viewMonth;
+        $('yearSelect').value=state.viewYear;
+        renderAnalytics();
+        renderCalendar();
+        renderTasks();
+        renderFocus();
+        renderHabits();
+        renderRadar();
+        renderSleep();
+        renderWorkouts();
+        renderReflections()
+    }
+    // SECTION 12: CALENDAR NAVIGATION AND USER INTERACTION EVENTS
+    function jumpToday() {
+        const t=today();
+        state.viewYear=t.y;
+        state.viewMonth=t.m;
+        state.selectedDate=dateKey(t.y,t.m,t.d);
+        state.workoutActiveDay='Day '+(((new Date(t.y,t.m,t.d).getDay()+6)%7)+1);
+        initSelects();
+        save();
+        render()
+    }
+    $('monthSelect').addEventListener('change',e=> {
+        state.viewMonth=+e.target.value;
+        const p=selected();
+        state.selectedDate=dateKey(state.viewYear,state.viewMonth,Math.min(p.d,dim(state.viewYear,state.viewMonth)));
+        save();
+        render()
+    });
+    $('yearSelect').addEventListener('change',e=> {
+        state.viewYear=+e.target.value;
+        const p=selected();
+        state.selectedDate=dateKey(state.viewYear,state.viewMonth,Math.min(p.d,dim(state.viewYear,state.viewMonth)));
+        save();
+        render()
+    });
+    $('prevBtn').onclick=()=> {
+        state.viewMonth--;
+        if(state.viewMonth<0) {
+            state.viewMonth=11;
+            state.viewYear--
+        }
+        const p=selected();
+        state.selectedDate=dateKey(state.viewYear,state.viewMonth,Math.min(p.d,dim(state.viewYear,state.viewMonth)));
+        initSelects();
+        save();
+        render()
+    };
+    $('nextBtn').onclick=()=> {
+        state.viewMonth++;
+        if(state.viewMonth>11) {
+            state.viewMonth=0;
+            state.viewYear++
+        }
+        const p=selected();
+        state.selectedDate=dateKey(state.viewYear,state.viewMonth,Math.min(p.d,dim(state.viewYear,state.viewMonth)));
+        initSelects();
+        save();
+        render()
+    };
+    $('todayCalBtn').onclick=jumpToday;
+    $('calendar').addEventListener('click',e=> {
+        const cell=e.target.closest('[data-date]');
+        if(!cell)return;
+        state.selectedDate=cell.dataset.date;
+        const p=selected();
+        state.workoutActiveDay='Day '+(((new Date(p.y,p.m,p.d).getDay()+6)%7)+1);
+        save();
+        render()
+    });
+    $('taskForm').addEventListener('submit',e=> {
+        e.preventDefault();
+        const text=$('taskInput').value.trim();
+        if(!text)return;
+        const repeat=$('taskRepeat').value;
+        if(repeat==='once') {
+            (state.tasks[state.selectedDate]??=[]).push({id:uid(),text,done:false});
+        } else {
+            const p=selected();
+            (state.recurringTasks??=[]).push({
+                id:uid(),text,frequency:repeat,
+                weekday:new Date(p.y,p.m,p.d).getDay(),
+                monthday:p.d,
+                doneDates:{}
+            });
+        }
+        $('taskInput').value='';
+        $('taskRepeat').value='once';
+        save();
+        render()
+    });
+    $('taskList').addEventListener('click',e=> {
+        const t=e.target.closest('[data-task-toggle]'),d=e.target.closest('[data-task-delete]');
+        const rt=e.target.closest('[data-recurring-toggle]'),rd=e.target.closest('[data-recurring-delete]');
+        const a=state.tasks[state.selectedDate]||[];
+        if(t) {
+            const x=a.find(v=>v.id===t.dataset.taskToggle);
+            if(x)x.done=!x.done;
+        } else if(d) {
+            state.tasks[state.selectedDate]=a.filter(v=>v.id!==d.dataset.taskDelete);
+        } else if(rt) {
+            const rule=(state.recurringTasks||[]).find(v=>v.id===rt.dataset.recurringToggle);
+            if(rule) { rule.doneDates??={}; rule.doneDates[state.selectedDate]?delete rule.doneDates[state.selectedDate]:rule.doneDates[state.selectedDate]=true; }
+        } else if(rd) {
+            if(confirm('Delete this recurring task from all future dates?'))state.recurringTasks=(state.recurringTasks||[]).filter(v=>v.id!==rd.dataset.recurringDelete);
+        }
+        save();
+        render()
+    });
+    $('focusInputs').addEventListener('input',e=> {
+        const i=e.target.dataset.focusInput;
+        if(i===undefined)return;
+        const a=state.monthlyFocus[mkey()]??=['','',''];
+        a[+i]=e.target.value;
+        state.monthlyFocus[mkey()]=a;
+        save();
+        renderRadar()
+    });
+    $('focusInputs').addEventListener('click',e=> {
+        const button=e.target.closest('[data-focus-done]');
+        if(!button)return;
+        const i=Number(button.dataset.focusDone);
+        const a=state.focusDone[mkey()]||[false,false,false];
+        a[i]=!a[i];
+        state.focusDone[mkey()]=a;
+        save();
+        renderFocus();
+        renderRadar()
+    });
+    $('habitForm').addEventListener('submit',e=> {
+        e.preventDefault();
+        const name=$('habitInput').value.trim();
+        if(!name)return;
+        state.habits.push( {
+            id:uid(),name,checks: {
+            }
+        });
+        $('habitInput').value='';
+        save();
+        render()
+    });
+    // SECTION 13: DRAG-AND-DROP HABIT REORDERING
+    let draggedHabitId=null;
+    $('habitTable').addEventListener('dragstart',e=> {
+        const handle=e.target.closest('[data-habit-drag]');
+        if(!handle)return;
+        draggedHabitId=handle.dataset.habitDrag;
+        const row=handle.closest('tr');
+        row.classList.add('dragging');
+        e.dataTransfer.effectAllowed='move';
+        e.dataTransfer.setData('text/plain',draggedHabitId)
+    });
+    $('habitTable').addEventListener('dragover',e=> {
+        const row=e.target.closest('[data-habit-row]');
+        if(!row||!draggedHabitId)return;
+        e.preventDefault();
+        document.querySelectorAll('#habitTable tr.drop-target').forEach(x=>x.classList.remove('drop-target'));
+        if(row.dataset.habitRow!==draggedHabitId)row.classList.add('drop-target')
+    });
+    $('habitTable').addEventListener('drop',e=> {
+        const row=e.target.closest('[data-habit-row]');
+        if(!row||!draggedHabitId)return;
+        e.preventDefault();
+        const from=state.habits.findIndex(x=>x.id===draggedHabitId),to=state.habits.findIndex(x=>x.id===row.dataset.habitRow);
+        if(from>=0&&to>=0&&from!==to) {
+            const [item]=state.habits.splice(from,1);
+            state.habits.splice(to,0,item);
+            save();
+            renderHabits()
+        }
+        draggedHabitId=null
+    });
+    $('habitTable').addEventListener('dragend',()=> {
+        draggedHabitId=null;
+        document.querySelectorAll('#habitTable tr').forEach(x=>x.classList.remove('dragging','drop-target'))
+    });
+    $('habitTable').addEventListener('click',e=> {
+        const b=e.target.closest('[data-habit]'),d=e.target.closest('[data-habit-delete]');
+        if(b) {
+            const h=state.habits.find(x=>x.id===b.dataset.habit);
+            if(h) {
+                h.checks??= {
+                };
+                h.checks[b.dataset.date]?delete h.checks[b.dataset.date]:h.checks[b.dataset.date]=true
+            }
+        }
+        else if(d)state.habits=state.habits.filter(h=>h.id!==d.dataset.habitDelete);
+        save();
+        render()
+    });
+    // SECTION 14: DAILY SLEEP TRACKER EVENTS
+    $('sleepHours').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('saveSleep').click();}});
+    $('saveSleep').addEventListener('click',()=> {
+        const v=$('sleepHours').value;
+        if(v==='')return;
+        const n=Number(v);
+        if(!Number.isFinite(n)||n<0||n>24) {
+            alert('Enter sleep hours between 0 and 24.');
+            return
+        }
+        state.sleep[state.selectedDate]=n;
+        save();
+        renderRadar();
+        renderSleep()
+    });
+    $('clearSleep').addEventListener('click',()=> {
+        delete state.sleep[state.selectedDate];
+        save();
+        renderRadar();
+        renderSleep()
+    });
+    $('workoutTabs').addEventListener('click',e=> {
+        const b=e.target.closest('[data-workout-day]');
+        if(!b)return;
+        state.workoutActiveDay=b.dataset.workoutDay;
+        save();
+        renderWorkouts()
+    });
+    $('workoutForm').addEventListener('submit',e=> {
+        e.preventDefault();
+        const exercise=$('exercise').value.trim();
+        if(!exercise)return;
+        const day=state.workoutActiveDay||'Day 1';
+        (state.workouts[day]??=[]).push( {
+            id:uid(),exercise,sets:$('sets').value.trim(),notes:$('notes').value.trim(),done:false
+        });
+        e.target.reset();
+        save();
+        renderWorkouts();
+        renderRadar()
+    });
+    $('workoutList').addEventListener('click',e=> {
+        const t=e.target.closest('[data-workout-toggle]'),d=e.target.closest('[data-workout-delete]'),edit=e.target.closest('[data-workout-edit]'),a=state.workouts[state.workoutActiveDay]||[];
+        if(t) {
+            const x=a.find(v=>v.id===t.dataset.workoutToggle);
+            if(x) {
+                x.doneDates??= {
+                };
+                x.doneDates[state.selectedDate]?delete x.doneDates[state.selectedDate]:x.doneDates[state.selectedDate]=true
+            }
+        }
+        else if(d)state.workouts[state.workoutActiveDay]=a.filter(v=>v.id!==d.dataset.workoutDelete);
+        else if(edit) {
+            const item=a.find(v=>v.id===edit.dataset.workoutEdit);
+            if(item) {
+                const sets=prompt('Update sets and reps:',item.sets||''); if(sets===null)return;
+                const weight=prompt('Update weight / load (optional):',item.weight||''); if(weight===null)return;
+                item.sets=sets.trim(); item.weight=weight.trim();
+            }
+        }
+        save();
+        renderWorkouts();
+        renderCalendar();
+        renderRadar()
+    });
+    $('reflections').addEventListener('input',e=> {
+        const i=e.target.dataset.reflection;
+        if(i===undefined)return;
+        const a=state.reflections[mkey()]??=['','','','',''];
+        a[+i]=e.target.value;
+        state.reflections[mkey()]=a;
+        save()
+    });
+    // SECTION 15: BACKUP EXPORT, IMPORT, AND RESET
+    $('exportBtn').onclick=()=> {
+        const blob=new Blob([JSON.stringify(state,null,2)], {
+            type:'application/json'
+        }),url=URL.createObjectURL(blob),a=document.createElement('a');
+        a.href=url;
+        a.download=`personal-planner-backup-${state.selectedDate}.json`;
+        a.click();
+        URL.revokeObjectURL(url)
+    };
+    $('importBtn').onclick=()=>$('backupFile').click();
+    $('backupFile').addEventListener('change',async e=> {
+        const f=e.target.files[0];
+        if(!f)return;
+        try {
+            const s=JSON.parse(await f.text());
+            if(!s||typeof s!=='object')throw Error();
+            state= {
+                ...fresh(),...s
+            };
+            save();
+            initSelects();
+            render();
+            alert('Backup imported successfully.')
+        }
+        catch {
+            alert('Invalid planner backup file.')
+        }
+        finally {
+            e.target.value=''
+        }
+    });
+    $('resetBtn').onclick=()=> {
+        if(!confirm('Delete all planner data saved in this browser? This cannot be undone.'))return;
+        localStorage.removeItem(KEY);
+        state=fresh();
+        initSelects();
+        resetTimer(true);
+        render()
+    };
+    // SECTION 16: POMODORO TIMER LOGIC
+    let mode='focus',remaining=1500,timer=null,sessions=state.pomodoroSessions||0;
+    const durations= {
+        focus:1500,short:300,long:900
+    };
+    function showTimer() {
+        $('time').textContent=`${String(Math.floor(remaining/60)).padStart(2,'0')}:${String(remaining%60).padStart(2,'0')}`;
+        $('sessions').textContent='Sessions: '+sessions; $('sessions').style.color='var(--green)'
+    }
+    function stopTimer() {
+        if(timer!==null)clearInterval(timer);
+        timer=null
+    }
+    let chimeContext=null,alarmInterval=null,alarmOscillator=null,alarmGain=null;
+    function prepareChimeAudio() {
+        try { const AudioContext=window.AudioContext||window.webkitAudioContext; if(AudioContext&&!chimeContext)chimeContext=new AudioContext(); if(chimeContext&&chimeContext.state==='suspended')chimeContext.resume(); } catch(error) { console.warn('Alarm audio unavailable:',error); }
+    }
+    function stopAlarm() {
+        if(alarmInterval!==null)clearInterval(alarmInterval); alarmInterval=null;
+        if(alarmOscillator){try{alarmOscillator.stop()}catch{} alarmOscillator=null;}
+        if(alarmGain){try{alarmGain.disconnect()}catch{} alarmGain=null;}
+        $('timesUpOverlay').classList.remove('show');
+    }
+    function startAlarm() {
+        prepareChimeAudio(); $('timesUpOverlay').classList.add('show');
+        if(!chimeContext)return;
+        if(alarmInterval!==null)return;
+        const ring=()=>{
+            if(!chimeContext)return;
+            const osc=chimeContext.createOscillator(),gain=chimeContext.createGain();
+            osc.type='square'; osc.frequency.setValueAtTime(880,chimeContext.currentTime);
+            gain.gain.setValueAtTime(0.0001,chimeContext.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.12,chimeContext.currentTime+0.025);
+            gain.gain.setValueAtTime(0.12,chimeContext.currentTime+0.22);
+            gain.gain.exponentialRampToValueAtTime(0.0001,chimeContext.currentTime+0.28);
+            osc.connect(gain);gain.connect(chimeContext.destination);osc.start();osc.stop(chimeContext.currentTime+0.3);
+        };
+        ring(); alarmInterval=setInterval(ring,650);
+    }
+    $('dismissAlarm').addEventListener('click',()=>{stopAlarm();remaining=durations[mode];showTimer();$('timerMessage').textContent='Ready for the next session';});
+    function resetTimer(clear=false) {
+        stopTimer(); stopAlarm();
+        remaining=durations[mode];
+        if(clear) {
+            sessions=0;
+            state.pomodoroSessions=0;
+            save()
+        }
+        showTimer()
+    }
+    document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=> {
+        document.querySelectorAll('[data-mode]').forEach(x=>x.classList.remove('active'));
+        b.classList.add('active');
+        mode=b.dataset.mode;
+        $('timerMessage').textContent='Stay focused, one session at a time';
+        resetTimer()
+    });
+    $('start').onclick=()=> {
+        if(timer!==null)return;
+        prepareChimeAudio();
+        $('timerMessage').textContent='Timer running';
+        timer=setInterval(()=> {
+            if(remaining>0) {
+                remaining--;
+                showTimer()
+            }
+            else {
+                stopTimer();
+                if(mode==='focus'){sessions++;state.pomodoroSessions=sessions;save();}
+                remaining=0;
+                showTimer();
+                startAlarm();
+                $('timerMessage').textContent=mode==='focus'?'Focus session complete!':'Break complete!'
+            }
+        },1000)
+    };
+    $('pause').onclick=stopTimer;
+    $('resetTimer').onclick=()=>resetTimer();
+    // SECTION 17: IMPORT EXERCISES FROM ALL EXCEL WORKSHEETS OR A CSV FILE
+    $('excelBtn').onclick=()=>$('excelFile').click();
+    $('excelFile').addEventListener('change',async e=> {
+        const file=e.target.files[0];
+        if(!file)return;
+        try {
+            let imported=[];
+            const dayForIndex=i=>`Day ${Math.max(1,Math.min(7,i+1))}`;
+            if(file.name.toLowerCase().endsWith('.csv')) {
+                const text=await file.text(),lines=text.split(/\r?\n/).filter(Boolean),headers=lines.shift().split(',').map(x=>x.trim().toLowerCase());
+                lines.forEach(line=> {
+                    const vals=line.split(','),row=Object.fromEntries(headers.map((x,i)=>[x,(vals[i]||'').trim()]));
+                    const get=terms=> {
+                        const k=Object.keys(row).find(x=>terms.some(t=>x.includes(t)));
+                        return k?row[k]:''
+                    };
+                    const exercise=get(['exercise','workout','movement','activity','name']);
+                    if(exercise) {
+                        const dayText=get(['day','weekday']);
+                        const dm=String(dayText).match(/day\s*(\d+)/i);
+                        imported.push({day:dm?dayForIndex(Number(dm[1])-1):'Day 1',exercise,equipment:get(['equipment']),sets:[get(['sets']),get(['reps','duration'])].filter(Boolean).join(' × '),notes:get(['how to perform','instructions','notes','description'])});
+                    }
+                });
+            } else {
+                if(!window.XLSX)throw Error('Excel support needs an internet connection. Please use CSV instead.');
+                const data=new Uint8Array(await file.arrayBuffer()),wb=XLSX.read(data,{type:'array'});
+                wb.SheetNames.forEach((sheetName,si)=> {
+                    const upperName=String(sheetName).toUpperCase();
+                    if(!/DAY\s*\d+/.test(upperName))return;
+                    const sheetDay=Number(upperName.match(/DAY\s*(\d+)/)[1]);
+                    if(sheetDay<1||sheetDay>7)return;
+                    // This workbook numbers only its four training sheets consecutively.
+                    // The Overview schedule places them on weekly Day 1, 3, 5 and 7.
+                    const scheduledDay=/PUSH/.test(upperName)?1:/LEGS/.test(upperName)?3:/PULL/.test(upperName)?5:/CORE|CONDITION/.test(upperName)?7:sheetDay;
+                    const ws=wb.Sheets[sheetName],matrix=XLSX.utils.sheet_to_json(ws,{header:1,defval:''});
+                    const headerIndex=matrix.findIndex(row=>row.some(cell=>String(cell).trim().toLowerCase()==='exercise'));
+                    if(headerIndex<0)return;
+                    const headers=matrix[headerIndex].map(x=>String(x).trim().toLowerCase());
+                    const idx=terms=>headers.findIndex(x=>terms.some(t=>x.includes(t)));
+                    const exI=idx(['exercise']),eqI=idx(['equipment']),setsI=idx(['sets']),repsI=idx(['reps','duration']),notesI=idx(['how to perform','instructions','notes','description']);
+                    if(exI<0)return;
+                    for(let ri=headerIndex+1;ri<matrix.length;ri++) {
+                        const row=matrix[ri],exercise=String(row[exI]??'').trim();
+                        if(!exercise)continue;
+                        const equipment=eqI>=0?String(row[eqI]??'').trim():'';
+                        const sets=setsI>=0?String(row[setsI]??'').trim():'';
+                        const reps=repsI>=0?String(row[repsI]??'').trim():'';
+                        const notes=notesI>=0?String(row[notesI]??'').trim():'';
+                        // Skip category headings; only rows with exercise details are actual movements.
+                        if(!equipment&&!sets&&!reps&&!notes)continue;
+                        imported.push({day:dayForIndex(scheduledDay-1),exercise,equipment,sets:[sets,reps].filter(Boolean).join(' · '),notes});
+                    }
+                });
+            }
+            if(!imported.length)throw Error('No exercises were found. Check that the workbook has DAY sheets with an Exercise column.');
+            if(!confirm('Replace the current Daily Workout Plan with the exercises from this file? Other planner data will not be changed.'))return;
+            // Rebuild the seven day buckets so previously misassigned imports do not remain under Day 1.
+            state.workouts=Object.fromEntries(workoutDays.map(day=>[day,[]]));
+            imported.forEach(item=> {
+                const day=workoutDays.includes(item.day)?item.day:'Day 1';
+                state.workouts[day].push({
+                    id:uid(),exercise:item.exercise,equipment:item.equipment||'',sets:item.sets||'',notes:item.notes||'',doneDates:{}
+                });
+            });
+            const count=imported.length;
+            save();
+            renderWorkouts();
+            renderRadar();
+            alert(`Imported ${count} exercise(s) from all available worksheet pages.`);
+        }
+        catch(err) {
+            alert(err.message||'Could not read this file.');
+        }
+        finally {
+            e.target.value=''
+        }
+    });
+    // SECTION 18: INITIALISE THE PLANNER WHEN THE PAGE LOADS
+    initSelects();
+    showTimer();
+    render();
+})();
+
+</script>
+</body>
+</html>
